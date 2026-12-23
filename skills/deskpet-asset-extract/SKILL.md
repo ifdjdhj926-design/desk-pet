@@ -22,6 +22,22 @@ description: Extract character meshes, skeletons, native texture channels, mater
 - **UE4 / UE5 游戏**（如 WuWa / Snowbreak）：
   - 工具链：`CUE4Parse` CLI、`FModel` 或 `UModel`，优先导出 `PSK`（骨骼网格）、`PSA`（骨骼动画）、`PNG/TGA`（原版贴图）与完整 `MIC`（MaterialInstanceConstant）JSON。
 
+#### 推荐开源工具链参考
+
+**一、通用开源工具（跨游戏可复用，均附官方仓库/官网）**
+
+- **`UnityPy`** — Python 库，直接读取 `UnityFS` 包内的 `Texture2D` / `Mesh` / `AnimationClip` / `Material`：<https://github.com/K0lb3/UnityPy>
+- **`AssetStudio`** — 图形化浏览与导出 Unity 资源（含社区维护分支）：<https://github.com/Perfare/AssetStudio>
+- **`FModel`** — UE4/UE5 Pak 浏览、预览与批量导出：<https://github.com/4sval/FModel>
+- **`CUE4Parse`** — UE4/UE5 Pak/IoStore 解析库与 CLI，适合脚本化批量导出：<https://github.com/FabianFG/CUE4Parse>
+- **`Blender 4.x`** — 坐标/缩放归一、拨模修正与 `FBX`/`glTF` 中转：<https://www.blender.org/>
+
+**二、单游戏专用解包工具（仅列工具关键词，不含仓库地址、密钥或解密参数）**
+
+- 若目标客户端的资源包做了**自定义封装或加密**（例如 `Arknights: Endfield` 这类对 AssetBundle 二次封装、分段加密或使用自定义索引表的游戏），上述通用工具通常无法直接打开原始包体。
+- 这种情况下，请**由你自行检索对应游戏社区维护的开源解包/导出工具**（用「游戏名 + 解包 / 导出器」关键词搜索，例如 `BetterEndfield` 这类以游戏名命名的开源导出器），先用它把**原始网格、骨架与原版贴图**导出为 `FBX` / `glTF` / `PSK` / `PNG`，放入 `<STAGE_DIR>/<char_id>/` 后回到 `Step 2` 继续执行。
+- 本技能**不内置、不附带、也不链接**任何解密密钥、私钥、破解补丁或第三方仓库地址；此类工具一律由你自行在本机获取，使用前请自行确认其授权范围与该游戏的服务条款。
+
 ### Step 2：必提资产清单（按角色/皮肤分目录输出至 `<STAGE_DIR>/<char_id>/`）
 1. **网格与骨架**：身体主网格（`body`）、独立脸/头模（`face`/`head`，含完整表情 BlendShape/MorphTarget）、发型（`hair`）与饰品（`accessories`）。
 2. **全通道原生贴图**（保留原始 RGBA 与线性通道，禁止提前压缩或丢弃 Alpha）：
