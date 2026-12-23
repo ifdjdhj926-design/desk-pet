@@ -37,7 +37,27 @@
 
 ---
 
-## 本地编译（Unity 6000.0.8f1）
+## 方式一：免装 Unity 快速上手（推荐，使用 Releases 空壳包 + AI Agent）
+
+> **无需安装 Unity、无需编译**：Releases 空壳包已内置全部 7 套着色器与完整运行时框架，只差你自备的角色资产。
+
+1. **下载并解压空壳包**：前往本仓库 **Releases** 页面，下载最新版 Windows x64 压缩包（如 `DeskPetUnity-v1.0.0-win64-empty.zip`），解压到任意目录（建议放在剩余空间充裕的数据盘）。
+2. **准备提取工具链**：安装 **Blender 4.x**，并准备目标游戏对应的开源解包工具（`UnityPy` / `AssetStudio` / `FModel` / `CUE4Parse` 等，详见 `skills/deskpet-asset-extract/SKILL.md`）。
+3. **让 AI Agent 跑完整流程**：在解压后的目录中打开你常用的本地 Coding Agent（兼容支持 `SKILL.md` 的各类 Agent 工具，排除被 `LICENSE` 禁止的主体），把下面这段提示词整段发给它：
+
+   ```
+   请先阅读当前目录下的 skills/deskpet-asset-extract/SKILL.md 和 skills/deskpet-asset-reconstruct/SKILL.md，
+   再参考 UserData/Characters/_example_template/pet.manifest.json。
+   我本机的 <游戏名> 客户端路径是 <填你的本地游戏目录>，
+   请帮我先提取并重构 <1~3 个角色名，或填全员> 到 UserData/Characters/，
+   按对应游戏的 shaderProfile 映射贴图通道，完成后做基础自检并告诉我可以直接双击 DeskPet.exe 查看。
+   ```
+
+4. **双击 `DeskPet.exe` 验收**：运行后通过右下角托盘的本地 Web 抽屉控制台切换角色、实时调校外观（如 `TightsTuner` 黑丝/白丝透肉与闪粉、`EyeThroughHair` 刘海透发眉眼）。
+
+---
+
+## 方式二：从源码本地编译（Unity 6000.0.8f1）
 
 1. 使用 **Unity 6000.0.8f1** 打开 `UnityProject/`。
 2. 将 `UserData/config.example.json` 复制为 `UserData/config.json`。
