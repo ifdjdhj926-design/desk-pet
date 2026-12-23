@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "exclusions": {
+    "meshes": [
+      {
+        "id": "Body_LOD1",
+        "reason_code": "lod_lower",
+        "note": "已保留高精度 Body_LOD0"
+      }
+    ],
+    "animations": [
+      {
+        "id": "SSR0105_BarrackIdle_Camera",
+        "reason_code": "camera_or_cinematic_track",
+        "note": "相机轨道不用于桌宠骨骼"
+      }
+    ]
+  }
+}

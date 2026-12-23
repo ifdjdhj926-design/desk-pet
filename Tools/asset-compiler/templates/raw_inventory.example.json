@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "game": "gfl2",
+  "characterId": "1052",
+  "skinId": "1105205",
+  "sourceBundles": [
+    "character_1105205_main.bundle",
+    "weapon_cw_hk416_ssr.bundle",
+    "plush_1105205.bundle",
+    "anim_1105205.bundle"
+  ],
+  "assets": {
+    "meshes": [
+      {
+        "id": "Body_LOD0",
+        "bundle": "character_1105205_main.bundle"
+      },
+      {
+        "id": "Body_LOD1",
+        "bundle": "character_1105205_main.bundle"
+      },
+      {
+        "id": "Head_Eye_Highlight",
+        "bundle": "character_1105205_main.bundle"
+      },
+      {
+        "id": "Apron_Cloth",
+        "bundle": "character_1105205_main.bundle"
+      },
+      {
+        "id": "Plush_ThighCuff",
+        "bundle": "plush_1105205.bundle"
+      },
+      {
+        "id": "CW_HK416_LOD0",
+        "bundle": "weapon_cw_hk416_ssr.bundle"
+      }
+    ],
+    "materials": [
+      {
+        "id": "Mat_Body_Stocking",
+        "shader": "GFL2/CharacterToon"
+      },
+      {
+        "id": "Mat_Apron_Lace",
+        "shader": "GFL2/CharacterCloth"
+      },
+      {
+        "id": "Mat_Eye_Highlight",
+        "shader": "GFL2/EyeOverlay"
+      },
+      {
+        "id": "Mat_Weapon_HK416",
+        "shader": "GFL2/WeaponPBR"
+      }
+    ],
+    "textures": [
+      {
+        "id": "T_Body_D.png",
+        "slot": "_BaseMap"
+      },
+      {
+        "id": "T_Body_RM.png",
+        "slot": "_MaskMap"
+      },
+      {
+        "id": "T_Body_Ramp.png",
+        "slot": "_RampMap"
+      },
+      {
+        "id": "T_Body_E.png",
+        "slot": "_EmissionMap"
+      },
+      {
+        "id": "T_Weapon_D.png",
+        "slot": "_BaseMap"
+      }
+    ],
+    "animations": [
+      {
+        "id": "SSR0105_BarrackIdle"
+      },
+      {
+        "id": "SSR0105_TouchGun"
+      },
+      {
+        "id": "SSR0105_BarrackIdle_Camera"
+      }
+    ],
+    "blendshapes": [
+      {
+        "id": "Eye_Blink_L"
+      },
+      {
+        "id": "Eye_Blink_R"
+      },
+      {
+        "id": "Mouth_Smile"
+      }
+    ],
+    "vfx": [
+      {
+        "id": "VFX_Hairpin_GlowMesh"
+      }
+    ]
+  }
+}

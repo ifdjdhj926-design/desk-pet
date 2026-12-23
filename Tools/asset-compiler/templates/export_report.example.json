@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0",
+  "game": "gfl2",
+  "characterId": "1052",
+  "skinId": "1105205",
+  "skinningIntegrity": {
+    "totalBoneHashes": 184,
+    "unmatchedBoneHashes": 0
+  },
+  "assets": {
+    "meshes": [
+      {
+        "id": "Body_LOD0",
+        "bound": true,
+        "target": "model.glb"
+      },
+      {
+        "id": "Head_Eye_Highlight",
+        "bound": true,
+        "target": "model.glb"
+      },
+      {
+        "id": "Apron_Cloth",
+        "bound": true,
+        "target": "model.glb"
+      },
+      {
+        "id": "Plush_ThighCuff",
+        "bound": true,
+        "target": "model.glb"
+      },
+      {
+        "id": "CW_HK416_LOD0",
+        "bound": true,
+        "target": "attachments/weapon_1052.glb"
+      }
+    ],
+    "materials": [
+      {
+        "id": "Mat_Body_Stocking",
+        "bound": true,
+        "target": "pet.manifest.json#materialOverrides"
+      },
+      {
+        "id": "Mat_Apron_Lace",
+        "bound": true,
+        "target": "pet.manifest.json#materialOverrides"
+      },
+      {
+        "id": "Mat_Eye_Highlight",
+        "bound": true,
+        "target": "pet.manifest.json#materialOverrides"
+      },
+      {
+        "id": "Mat_Weapon_HK416",
+        "bound": true,
+        "target": "attachments/weapon_1052.json"
+      }
+    ],
+    "textures": [
+      {
+        "id": "T_Body_D.png",
+        "bound": true,
+        "target": "textures/T_Body_D.png"
+      },
+      {
+        "id": "T_Body_RM.png",
+        "bound": true,
+        "target": "textures/T_Body_RM.png"
+      },
+      {
+        "id": "T_Body_Ramp.png",
+        "bound": true,
+        "target": "textures/T_Body_Ramp.png"
+      },
+      {
+        "id": "T_Body_E.png",
+        "bound": true,
+        "target": "textures/T_Body_E.png"
+      },
+      {
+        "id": "T_Weapon_D.png",
+        "bound": true,
+        "target": "weapons/textures/T_Weapon_D.png"
+      }
+    ],
+    "animations": [
+      {
+        "id": "SSR0105_BarrackIdle",
+        "bound": true,
+        "target": "anims/1105205.glb#BarrackIdle"
+      },
+      {
+        "id": "SSR0105_TouchGun",
+        "bound": true,
+        "target": "anims/1105205.glb#TouchGun"
+      }
+    ],
+    "blendshapes": [
+      {
+        "id": "Eye_Blink_L",
+        "bound": true,
+        "target": "pet.manifest.json#expression.presets.blink"
+      },
+      {
+        "id": "Eye_Blink_R",
+        "bound": true,
+        "target": "pet.manifest.json#expression.presets.blink"
+      },
+      {
+        "id": "Mouth_Smile",
+        "bound": true,
+        "target": "pet.manifest.json#expression.presets.smile"
+      }
+    ],
+    "vfx": [
+      {
+        "id": "VFX_Hairpin_GlowMesh",
+        "bound": true,
+        "target": "model.glb + pet.manifest.json#partGroups"
+      }
+    ]
+  }
+}
