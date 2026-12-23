@@ -1,0 +1,7 @@
+<Project>
+  <!-- Route build outputs to temp/v227/ws4/build so the tracked Tools tree stays source-only. -->
+  <PropertyGroup>
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)..\..\..\temp\v227\ws4\build</ArtifactsPath>
+  </PropertyGroup>
+</Project>

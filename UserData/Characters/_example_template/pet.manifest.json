@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0",
+  "id": "example_template_001",
+  "displayName": "示例角色 / Example Pet",
+  "skinName": "默认模板 / Default Template",
+  "searchAliases": [
+    "Example Pet",
+    "Template"
+  ],
+  "game": "custom",
+  "loader": "gltf",
+  "entry": {
+    "model": "model.glb",
+    "texturesDir": "textures/",
+    "modularParts": {
+      "bodyModel": "../_shared/outfits/example_dress/dress.glb",
+      "headModel": "../_shared/heads/example_head/head.glb",
+      "hairModel": "../_shared/hairs/example_hair.glb",
+      "headAttachBone": "Head",
+      "hairAttachBone": "Head",
+      "bodyMorphs": {
+        "bust_up": 0.25
+      },
+      "hairOptions": [
+        {
+          "id": "default_hair",
+          "label": "默认发型",
+          "model": "../_shared/hairs/example_hair.glb"
+        }
+      ],
+      "accessories": [
+        {
+          "id": "example_ribbon",
+          "slot": "headwear",
+          "label": "示例头饰",
+          "model": "../_shared/accessories/example_ribbon.glb",
+          "attachBone": "Head",
+          "visible": true
+        }
+      ]
+    }
+  },
+  "transform": {
+    "scale": 1.0,
+    "yawOffsetDeg": 0.0,
+    "fixBindPoseUpAxis": false
+  },
+  "camera": {
+    "targetHeightRatio": 0.7,
+    "margin": 1.25,
+    "pitchDeg": 0.0
+  },
+  "rendering": {
+    "shaderProfile": "unity_toon",
+    "outline": {
+      "enabled": true,
+      "width": 0.002,
+      "color": [
+        0.22,
+        0.16,
+        0.16,
+        1.0
+      ]
+    }
+  },
+  "animation": {
+    "defaultIdle": "Idle",
+    "actions": [
+      {
+        "id": "Idle",
+        "label": "待机",
+        "clip": "Idle",
+        "loop": true
+      }
+    ]
+  },
+  "expression": {
+    "driver": "hybrid"
+  },
+  "physics": {
+    "boneNamingPreset": "custom"
+  },
+  "hidden": true,
+  "sortOrder": 999
+}

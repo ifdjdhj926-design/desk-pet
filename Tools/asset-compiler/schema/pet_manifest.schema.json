@@ -1,0 +1,1217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deskpet.local/schema/pet_manifest.schema.json",
+  "title": "DeskPet pet.manifest.json",
+  "description": "DeskPetUnity 外部角色包清单契约（依据 01-ARCHITECTURE-SPEC.md §4）。每个 UserData/Characters/<game>/<char_id>/ 目录必须包含本文件；纯 .vrm / .pmx 直接拖入时由运行时生成内存默认 manifest。",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "displayName",
+    "game",
+    "loader",
+    "entry"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0",
+      "description": "固定 \"1.0\""
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "description": "全局唯一 ID，约定格式 <game>_<charId>_<skinId>"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "托盘与 UI 显示名（允许中文）"
+    },
+    "skinName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "可选：非 GFL2 多皮肤的真实造型/服装名（如 校服、晚礼服）；RosterService 优先用其作为皮肤抽屉标签，兼容旧包缺省。"
+    },
+    "searchAliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "可选：用于选角搜索的名称别名，保留清洗前的原始 displayName（含日文/英文名与皮肤标题），并补充英文名、罗马字、常见简称等检索别名；displayName 规范化为中文正式名后仍可按旧显示名搜索。"
+    },
+    "blinkBlendShapes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "可选：显式眨眼 BlendShape/morph target 名（非 GFL2 通用自动眨眼；GFL2 保持原有表情驱动）。空/缺省时运行时自动安全扫描。"
+    },
+    "game": {
+      "type": "string",
+      "enum": [
+        "wuwa",
+        "snowbreak",
+        "gfl2",
+        "zzz",
+        "endfield",
+        "scsp",
+        "gakumas",
+        "vrm",
+        "vrchat",
+        "mmd",
+        "custom",
+        "fixture"
+      ],
+      "description": "游戏/来源标识"
+    },
+    "loader": {
+      "type": "string",
+      "enum": [
+        "gltf",
+        "vrm",
+        "bundle",
+        "mmd"
+      ],
+      "description": "路由到哪个 ICharacterLoader"
+    },
+    "entry": {
+      "$ref": "#/$defs/entry"
+    },
+    "transform": {
+      "$ref": "#/$defs/transform"
+    },
+    "camera": {
+      "$ref": "#/$defs/camera"
+    },
+    "rendering": {
+      "$ref": "#/$defs/rendering"
+    },
+    "animation": {
+      "$ref": "#/$defs/animation"
+    },
+    "expression": {
+      "$ref": "#/$defs/expression"
+    },
+    "physics": {
+      "$ref": "#/$defs/physics"
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false,
+      "description": "是否在托盘菜单与默认 QA 门禁中隐藏"
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0,
+      "description": "托盘菜单排序权重（越小越靠前）"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "loader": {
+            "const": "gltf"
+          }
+        },
+        "required": [
+          "loader"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entry": {
+            "required": [
+              "model"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "pattern": ".*\\.(glb|gltf)$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "loader": {
+            "const": "vrm"
+          }
+        },
+        "required": [
+          "loader"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entry": {
+            "required": [
+              "model"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "pattern": ".*\\.vrm$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "loader": {
+            "const": "bundle"
+          }
+        },
+        "required": [
+          "loader"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entry": {
+            "anyOf": [
+              {
+                "required": [
+                  "bundleFile"
+                ]
+              },
+              {
+                "required": [
+                  "prefabAssetPath"
+                ]
+              }
+            ],
+            "properties": {
+              "bundleFile": {
+                "type": "string",
+                "pattern": ".*\\.petbundle$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "loader": {
+            "const": "mmd"
+          }
+        },
+        "required": [
+          "loader"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entry": {
+            "required": [
+              "model"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "pattern": ".*\\.pmx$"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "regex": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ECMAScript 正则；匹配网格/材质/骨骼名时使用 IgnoreCase"
+    },
+    "color4": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "color3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "description": "v22.8 ZZZ：线性 RGB 三分量颜色（已由审计 helper 从 native sRGB 解码，不再二次解码）"
+    },
+    "entry": {
+      "type": "object",
+      "description": "入口文件。相对路径均以角色目录为基准。",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string",
+          "description": "主模型文件（gltf: .glb/.gltf, vrm: .vrm, mmd: .pmx）"
+        },
+        "animBundles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "外部动作 glb 列表（glTFast 加载后按骨骼路径重绑定）"
+        },
+        "attachments": {
+          "type": "array",
+          "description": "可选挂件/武器 glb 列表，绑定到角色指定骨骼并支持运行期显隐切换",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "model"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1
+              },
+              "attachBone": {
+                "type": "string"
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "showOnClips": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "positionOffset": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "rotationEuler": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "scale": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "texturesDir": {
+          "type": "string",
+          "description": "贴图目录，默认 textures/"
+        },
+        "modularParts": {
+          "type": "object",
+          "description": "v22.15 可选：SCSP 等模块化角色的运行时头身/发型/饰品拼装描述（向后兼容，缺省不影响非模块化角色）",
+          "additionalProperties": false,
+          "properties": {
+            "bodyModel": {
+              "type": "string",
+              "description": "共享身体服装 GLB（相对路径，如 ../_scsp_shared/outfits/dress_0921_bridal/dress.glb）"
+            },
+            "headModel": {
+              "type": "string",
+              "description": "独立头模 GLB（含面部表情 BlendShape，相对路径）"
+            },
+            "hairModel": {
+              "type": "string",
+              "description": "默认发型 GLB（相对路径）"
+            },
+            "headAttachBone": {
+              "type": "string",
+              "description": "头模挂接骨骼名（默认 Head）"
+            },
+            "hairAttachBone": {
+              "type": "string",
+              "description": "发型挂接骨骼名（默认 HAIR，缺省回退 Head）"
+            },
+            "bodyMorphs": {
+              "type": "object",
+              "description": "应用到身体服装 GLB 的体型 BlendShape 权重（0..1，例如 bust_up）",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              }
+            },
+            "hairOptions": {
+              "type": "array",
+              "description": "可供运行时热切换的发型选项列表",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "model"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "accessories": {
+              "type": "array",
+              "description": "可供运行时按需加载与热切换开关的头饰/眼镜/饰品列表",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "model"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "slot": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "attachBone": {
+                    "type": "string"
+                  },
+                  "visible": {
+                    "type": "boolean"
+                  },
+                  "positionOffset": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "rotationEuler": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "scale": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "bundleFile": {
+          "type": "string",
+          "description": ".petbundle 文件名（loader=bundle）"
+        },
+        "prefabAssetPath": {
+          "type": "string",
+          "description": "AssetBundle 内的 Prefab 资源路径；留空则取包内第一个 GameObject"
+        }
+      }
+    },
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1.0
+        },
+        "yawOffsetDeg": {
+          "type": "number",
+          "default": 0.0,
+          "description": "模型朝向纠偏（度）"
+        },
+        "fixBindPoseUpAxis": {
+          "type": "boolean",
+          "default": false,
+          "description": "Z-up 源包转 Unity Y-up"
+        },
+        "eyeForwardFix": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "targetHeightRatio": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 0.95,
+          "default": 0.7,
+          "description": "角色高度占视口高度比例"
+        },
+        "margin": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 3.0,
+          "default": 1.25
+        },
+        "pitchDeg": {
+          "type": "number",
+          "default": 0.0,
+          "description": "俯仰角（度）"
+        },
+        "actionMargins": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 1.0,
+            "maximum": 3.0
+          },
+          "default": {},
+          "description": "P5：按动作 clip 名覆盖横向 margin（Climb/CameraAround 等大幅动作自动拉远，防拖尾被裁切）"
+        }
+      }
+    },
+    "rendering": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shaderProfile": {
+          "type": "string",
+          "default": "ue_toon_wuwa",
+          "description": "ShaderProfile 注册表键，如 ue_toon_wuwa / ue_toon_snowbreak / unity_npr_gfl2"
+        },
+        "outline": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 0.05,
+              "default": 0.002
+            },
+            "color": {
+              "$ref": "#/$defs/color4",
+              "default": [
+                0.18,
+                0.14,
+                0.16,
+                1.0
+              ]
+            }
+          }
+        },
+        "meshRules": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hidePatterns": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/regex"
+              },
+              "description": "命中则 renderer.enabled = false"
+            },
+            "transparentQueue": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/regex"
+              },
+              "description": "切 Transparent 队列并关闭 ZWrite"
+            },
+            "blendedQueue": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/regex"
+              },
+              "description": "眼部/睫毛半透明叠加：AlphaTest = 0"
+            },
+            "doubleSided": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/regex"
+              },
+              "description": "Cull Off"
+            }
+          }
+        },
+        "materialOverrides": {
+          "type": "object",
+          "description": "键 = 材质名或正则；值 = 变体/贴图槽/参数覆盖",
+          "additionalProperties": {
+            "$ref": "#/$defs/materialOverride"
+          }
+        },
+        "textureSlots": {
+          "type": "object",
+          "description": "贴图槽位重映射，键如 _BaseMap/_LightMap/_SdfMap/_RampMap/_MaskMap/_NormalMap/_MatCapMap",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "partGroups": {
+          "type": "array",
+          "description": "可切换服装/配件分组（托盘菜单开关与互斥项）",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "id",
+              "options"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "defaultOption": {
+                "type": "string"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "required": [
+                    "id"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "showPatterns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "hidePatterns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "materialOverrides": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "$ref": "#/$defs/materialOverride"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "regionPalette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shadow",
+        "shallow"
+      ],
+      "properties": {
+        "shadow": {
+          "$ref": "#/$defs/color3",
+          "description": "v22.8 ZZZ：该 region 的阴影色（LINEAR RGB）"
+        },
+        "shallow": {
+          "$ref": "#/$defs/color3",
+          "description": "v22.8 ZZZ：该 region 的浅层/受光色（LINEAR RGB）"
+        },
+        "outline": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "description": "v22.8 ZZZ：可选轮廓色（LINEAR RGB）；为兼容 native 源数据允许 3..8 项，binder 只取前 3 项且 alpha 恒为 1"
+        },
+        "specColor": {
+          "$ref": "#/$defs/color3",
+          "description": "v22.8 ZZZ：可选高光色（LINEAR RGB）"
+        },
+        "matcapColor": {
+          "$ref": "#/$defs/color3",
+          "description": "v22.8 ZZZ：可选 MatCap 染色（LINEAR RGB）"
+        },
+        "smoothness": {
+          "type": "number",
+          "minimum": 0,
+          "description": "v22.8 ZZZ：可选区域平滑度；缺省保留 floats 中的 _RegionSmoothnessN"
+        }
+      }
+    },
+    "tightsProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "v22.8 ZZZ：材质级丝袜 profile；整段缺省 => tights OFF（shader _TightsEnabled 默认 0）。所有字段可选，缺省值见 default。",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否启用丝袜 profile；缺省 false"
+        },
+        "regionIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "uniqueItems": true,
+          "default": [],
+          "description": "参与丝袜着色的 _RegionMap.r region ID（0..4）；空数组 => luma 回退"
+        },
+        "uvSet": {
+          "type": "integer",
+          "const": 0,
+          "default": 0,
+          "description": "本阶段必须为 0（仅支持 UV0）"
+        },
+        "transmitStrength": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.18
+        },
+        "transmitPower": {
+          "type": "number",
+          "minimum": 0,
+          "default": 1.35
+        },
+        "transmitColor": {
+          "$ref": "#/$defs/color3",
+          "default": [0.36, 0.22, 0.18]
+        },
+        "edgeStrength": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.88
+        },
+        "edgePower": {
+          "type": "number",
+          "minimum": 0,
+          "default": 3.2
+        },
+        "edgeColor": {
+          "$ref": "#/$defs/color3",
+          "default": [0.018, 0.022, 0.032]
+        },
+        "sheenStrength": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.05
+        },
+        "sheenColor": {
+          "$ref": "#/$defs/color3",
+          "default": [0.45, 0.49, 0.58]
+        },
+        "sheenCenter": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.52
+        },
+        "sheenWidth": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.36
+        },
+        "basePreserve": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.70
+        }
+      }
+    },
+    "materialOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shaderVariant": {
+          "type": "string",
+          "enum": [
+            "",
+            "face_sdf",
+            "hair_aniso",
+            "stocking_refract",
+            "eye_blended",
+            "metal_pbr",
+            "body"
+          ],
+          "description": "材质变体；空字符串 = 不切换变体（PetManifest 解析器默认值，MaterialBinder 遇到空串会跳过）"
+        },
+        "textures": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "floats": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "colors": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/color4"
+          }
+        },
+        "regionPalettes": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/regionPalette"
+          },
+          "description": "v22.8 ZZZ 可选：恰好 5 个 region（index 0..4）的线性调色板。存在时 binder 展平为 _ShadowColor0..4/_ShallowColor0..4/_OutlineColor0..4/_SpecColor0..4/_MatcapColor0..4/_RegionSmoothness(_1..4)，并置 _PaletteDecodeSrgb=0、_RegionPaletteLinear=1。旧 manifest 缺省不受影响。"
+        },
+        "tightsProfile": {
+          "$ref": "#/$defs/tightsProfile"
+        },
+        "skinMatId": {
+          "type": "integer",
+          "minimum": -1,
+          "default": -1,
+          "description": "v22.8 ZZZ 可选：native 皮肤材质 ID；-1 = 未提供（binder 不写 _SkinMatId）"
+        },
+        "hairMatId": {
+          "type": "integer",
+          "minimum": -1,
+          "default": -1,
+          "description": "v22.8 ZZZ 可选：native 头发材质 ID；-1 = 未提供（binder 不写 _HairMatId）"
+        }
+      }
+    },
+    "animation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "defaultIdle": {
+          "type": "string",
+          "default": "Idle"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "postFixes": {
+          "$ref": "#/$defs/postFixes"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": [
+        "id",
+        "clip"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "loop": {
+          "type": "boolean",
+          "default": false
+        },
+        "trigger": {
+          "type": "string",
+          "enum": ["interaction", "none"],
+          "description": "可选：interaction = 点击桌宠可触发的互动动作；none = 排除在回退集合之外。若任一动作显式 interaction，则仅这些动作参与（非 GFL2 通用交互调度，GFL2 保持原区域逻辑）。"
+        },
+        "hiddenInMenu": {
+          "type": "boolean",
+          "default": false,
+          "description": "v22.5 可选：仅控制动作菜单可见性（true = 隐藏）；与 trigger 解耦。trigger:none 的动作仍可在菜单中手动点播；缺省 false，旧 manifest 行为不变。"
+        },
+        "durationOverrideSec": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "needsInPlace": {
+          "type": "boolean",
+          "default": false,
+          "description": "v22.4 可选：动作带根位移/需要原地播放。runtime 会强制 loop=false 并淡回 defaultIdle，避免循环走出画布。缺省 false 与旧 manifest 完全兼容。"
+        },
+        "rootDriftBodyHeights": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0,
+          "description": "v22.4 可选：整段 clip 的水平根骨位移幅度（单位=身体高度）。>= 0.25（ActionEntry.RootDriftThresholdBodyHeights）时与 needsInPlace 同等强制 one-shot。"
+        }
+      }
+    },
+    "postFixes": {
+      "type": "object",
+      "description": "每帧后修正（在 PlayableGraph.Evaluate 之后执行）",
+      "additionalProperties": false,
+      "properties": {
+        "fingerCurl": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "curlDeg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 45,
+              "default": 8.0,
+              "description": "附加微弯角度"
+            },
+            "staticThresholdDeg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10,
+              "default": 1.0,
+              "description": "旋转增量小于该值视为静态直伸"
+            },
+            "bonePatterns": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/regex"
+              }
+            }
+          }
+        },
+        "auxArmScale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1.0,
+          "description": "机械副臂整体缩放系数，0 = 隐藏"
+        },
+        "hideBonePatterns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/regex"
+          }
+        },
+        "scaleZeroBonePatterns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/regex"
+          },
+          "description": "每帧将命中骨缩放归零（防止动画 .scale 轨道重置）"
+        }
+      }
+    },
+    "expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "driver": {
+          "type": "string",
+          "enum": [
+            "blendshape",
+            "bone",
+            "hybrid",
+            "vrm",
+            "mmd"
+          ],
+          "default": "hybrid"
+        },
+        "blinkShapes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "presets": {
+          "type": "object",
+          "description": "情绪预设：键 = 预设名（如 happy/angry/sad）",
+          "additionalProperties": {
+            "$ref": "#/$defs/expressionPreset"
+          }
+        }
+      }
+    },
+    "expressionPreset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "blendShapes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "bones": {
+          "type": "object",
+          "description": "UE 面部骨骼叠加：键 = 骨骼名/正则，值 = 旋转权重（度）",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1.0
+        }
+      }
+    },
+    "physics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "boneNamingPreset": {
+          "type": "string",
+          "enum": [
+            "ue_wuwa",
+            "ue_snowbreak",
+            "unity_gfl2",
+            "humanoid_vrm",
+            "custom"
+          ],
+          "default": "ue_wuwa"
+        },
+        "springChains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/springChain"
+          }
+        },
+        "xpbdCloth": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "meshPatterns": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/regex"
+              }
+            },
+            "claimBonePatterns": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/regex"
+              },
+              "description": "命中骨及其子树被 XPBD 认领，SpringBone 必须跳过"
+            },
+            "thickness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1,
+              "default": 0.011
+            },
+            "substeps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16,
+              "default": 4
+            },
+            "maxDispHeightRatio": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 0.3,
+              "default": 0.12,
+              "description": "单步最大位移相对角色身高的比例上限"
+            }
+          }
+        },
+        "colliders": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "autoGenerate": {
+              "type": "boolean",
+              "default": true
+            },
+            "pelvisRadius": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 0.5,
+              "default": 0.075
+            },
+            "thighCapsule": {
+              "type": "boolean",
+              "default": true
+            },
+            "shoulderCapsules": {
+              "type": "boolean",
+              "default": true
+            },
+            "capsuleProfile": {
+              "type": "string",
+              "enum": ["auto", "darkov5"],
+              "default": "auto",
+              "description": "v22.4 GFL2 解冻：darkov5 对齐原版 DarKovClothProfile 的 5 胶囊（Hip_M 球 0.10 + 2 Hip→Knee 0.07 + 2 Knee→Ankle 0.05）。仅 GFL2 清单显式设置；其余游戏 auto 不变。"
+            },
+            "hipKneeRadius": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 0.2,
+              "default": 0.07,
+              "description": "capsuleProfile=darkov5 时 Hip→Knee 胶囊的等半径（米）"
+            },
+            "kneeAnkleRadius": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 0.2,
+              "default": 0.05,
+              "description": "capsuleProfile=darkov5 时 Knee→Ankle 胶囊的等半径（米）"
+            }
+          }
+        }
+      }
+    },
+    "springChain": {
+      "type": "object",
+      "required": [
+        "rootPattern"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "type": "string",
+          "default": "hair",
+          "description": "hair / tail / ribbon / ear / skirt"
+        },
+        "rootPattern": {
+          "$ref": "#/$defs/regex"
+        },
+        "stiffness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.45
+        },
+        "drag": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.42
+        },
+        "gravity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.15
+        },
+        "followAnimation": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否追踪当前动画关键帧作为静止姿态目标"
+        },
+        "colliderGroup": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "upper",
+            "lower",
+            "none"
+          ],
+          "default": "auto",
+          "description": "v22.3 可选：该链使用哪一组胶囊碰撞体。auto=沿用旧分组规则（skirt/cloth→lower，其余→upper+lower 并集）；upper=头/颈/胸/肩/上臂/骨盆/大腿；lower=骨盆/腹/大腿/小腿；none=不碰撞。仅 WuWa 清单显式使用，其余游戏默认 auto 不变。"
+        },
+        "limitAngleDeg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 180,
+          "description": "v22.6/v22.7: per-chain cone half-angle (deg). Axis = animated restDir; Snowbreak front bangs (default 18) and ZZZ dynamic front bangs (default 25) use the bind-pose direction carried by the Head bone (_frontBangHead.rotation * FrontBangBindHeadLocalRot) instead. The limit is applied (a) after the Verlet + length constraint, (b) after the capsule push and (c) to the final direction written to Bone.rotation. 0 = off (also disables the auto panel default for this chain); absent = automatic: only game wuwa/snowbreak get panel defaults (skirt front 50, skirt side/back 65, detected sleeve 65); ZZZ hair front bangs get the dynamic 25 deg head-local limit; all other games/chains (incl. gfl2, gakumas, scsp, endfield, zzz non-front-bang) have no cone unless explicit. Explicit >0 = uniform for every joint of the chain; on Snowbreak/ZZZ front bangs it overrides only the 18/25 deg default, not the head-carried axis. When antiFlip is also active both constraints are resolved together (cone first, then elevation cap, or their boundary intersection) so the tail is never lifted back above the cap. ConeLimitJointCount includes the dynamic Snowbreak/ZZZ front-bang limits; ExplicitConeLimitJointCount counts only this explicit key."
+        },
+        "antiFlip": {
+          "type": "boolean",
+          "description": "v22.6/v22.7: +Y half-space projection { d.y <= sin(capDeg) }, capDeg = clamp(max(antiFlipMaxUpDeg, restDirElevation + antiFlipSlackDeg), 0, 85). absent = automatic only for game wuwa/snowbreak skirt-front panel joints (bind-pose horizontal outward within +-60 deg of anatomical forward); every other game/chain (incl. gfl2, zzz, gakumas, scsp, endfield) defaults off. true = force on for every joint of this chain; false = off. Applied after the capsule push and resolved together with limitAngleDeg (cone first, then cap; if the cap projection leaves the cone the cap-circle/cone-boundary intersection is used) so both the cone half-angle and the elevation cap hold for the final written direction. Azimuth is preserved by the cap projection; gravity/spring physics continue normally."
+        },
+        "antiFlipMaxUpDeg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 45,
+          "description": "v22.6 WS1: max elevation above horizontal for the anti-flip half-space cap (default 8 when absent)."
+        },
+        "antiFlipSlackDeg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 45,
+          "description": "v22.6 WS1: extra elevation allowed above the animated restDir own elevation; cap=max(antiFlipMaxUpDeg, restElev+slack) (default 10 when absent)."
+        },
+        "headAnchor": {
+          "type": "boolean",
+          "description": "v22.6/v22.7 (hair chains only): true = force the first solved joint of each hair branch (added==0, or its parent is not a solved joint) HeadAnchored (pinned to animated rest, collision-exempt); false = disable the v22.5 bind-envelope auto criterion for this chain; absent = auto. Explicit true is still gated by HairHeadAnchorEnabled, active collision (colliders.autoGenerate, or the SCSP auto-capsule request), a runtime Kind==3 head capsule and a resolved bind head; under those structural conditions it may override the default gfl2/gakumas game exclusion. Auto = first hair joint whose bind-pose collision envelope overlaps a Kind==3 head capsule (gfl2/gakumas excluded; scsp/snowbreak/wuwa/zzz/endfield eligible when the structure exists). The decision is cached and replayed on SetClothEnabled rebuilds. Not a per-joint anchor: child joints still solve normally."
+        }
+      }
+    }
+  }
+}

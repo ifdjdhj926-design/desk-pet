@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    WS4 v22.7 offline physics geometry tests.
+    Compiles the LIVE PetCore C# sources (no copies) against the already-installed Unity 6000.0.8f1
+    managed assemblies and Library/ScriptAssemblies, then exercises the private pure-math helpers of
+    SpringBoneRigBuilder through reflection. No Unity editor / no build of the game is involved.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DefineConstants>UNITY_STANDALONE_WIN;UNITY_EDITOR_WIN;UNITY_6000_0_OR_NEWER</DefineConstants>
+    <NoWarn>CS0618;CS0649;CS0169;CS0414;CS0219;CS0168;CS0162;CS0628;CS0660;CS0661;CS0282</NoWarn>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
+    <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+    <AssemblyName>PhysicsGeometryTests</AssemblyName>
+    <RootNamespace>DeskPet.QaGate.PhysicsGeometryTests</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup>
+    <DeskPetRepoRoot>$(MSBuildThisFileDirectory)..\..\..\</DeskPetRepoRoot>
+    <UnityManagedDir Condition="'$(UnityManagedDir)' == ''">C:\Program Files\Unity\Hub\Editor\6000.0.8f1\Editor\Data\Managed\UnityEngine</UnityManagedDir>
+    <ScriptAssembliesDir>$(DeskPetRepoRoot)UnityProject\Library\ScriptAssemblies</ScriptAssembliesDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Program.cs" />
+    <Compile Include="$(DeskPetRepoRoot)UnityProject\Assets\_PetCore\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ReferenceDll Include="$(ScriptAssembliesDir)\*.dll" Exclude="$(ScriptAssembliesDir)\Assembly-CSharp.dll;$(ScriptAssembliesDir)\Assembly-CSharp-Editor.dll" />
+    <Reference Include="@(ReferenceDll)" />
+    <Reference Include="$(UnityManagedDir)\*.dll" />
+  </ItemGroup>
+</Project>

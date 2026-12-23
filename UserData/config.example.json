@@ -1,0 +1,12 @@
+{
+  "windowWidth": 520,
+  "windowHeight": 746,
+  "windowX": 0,
+  "windowY": 0,
+  "alwaysOnTop": true,
+  "activeFps": 60,
+  "idleFps": 30,
+  "idleTimeoutSec": 10.0,
+  "pauseOnFullscreenApp": true,
+  "defaultCharacterId": ""
+}
