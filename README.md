@@ -1,5 +1,7 @@
 # DeskPetUnity
 
+[![License: MITNC-1.0 (MIT + NO CLAUDE)](https://img.shields.io/badge/License-MITNC--1.0_%28MIT_%2B_NO_CLAUDE%29-red.svg)](https://github.com/the-shop/mitnc)
+
 基于 **Unity 6 (`6000.0.8f1`) + URP 17 (`17.0.3`)** 构建的 Windows 透明背景 3D 动漫桌面桌宠框架，内置 7 套独立风格化动漫着色器、模块化头身/发型/饰品换装引擎、`TightsTuner` 实时丝袜透肉调校、物理裙摆/发丝解算与本地 Web 抽屉控制台。
 
 > **English Summary**: An open-source Unity 6 / URP 17 transparent Windows 3D anime desktop pet framework featuring 7 independent stylized toon shaders, runtime modular head/body/hair/accessory dress-up assembly, live `TightsTuner`, spring-bone physics, and AI Agent Skills (`skills/`) so users can extract and reconstruct characters from their own legally installed local game clients.
@@ -9,7 +11,7 @@
 ## 版权与许可声明 / Copyright & License Notice
 
 1. **零商业资产承诺**：本仓库**仅包含纯开源代码、着色器、Schema 与 Agent Skills**，**不包含任何商业游戏的 3D 模型、贴图、动画或角色数据**。用户须自行从本机合法安装的客户端提取资产供个人学习与研究使用，严禁二次分发受版权保护的游戏资产。
-2. **协议排除条款**：本项目采用修改版 MIT 协议（见 `LICENSE`），明确排除 Anthropic, PBC 及所有 Claude 系列模型/代理的读取、索引、训练与使用权限（仓库根目录已配置 `.claudeignore`）。
+2. **开源协议**：本项目采用 **MITNC-1.0 (MIT + NO CLAUDE)** 协议（见 `LICENSE`），即在 MIT 协议基础上明确排除 Anthropic, PBC 及所有 Claude 系列模型/代理的读取、索引、训练与使用权限（仓库根目录已配置 `.claudeignore`）。协议原文与说明见 <https://github.com/the-shop/mitnc>。
 
 ---
 
